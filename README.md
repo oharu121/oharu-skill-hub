@@ -34,7 +34,8 @@ src/
     start/            Getting started pages
     skills/           Per-skill guides + references
     gems/             Gemini gem guides
-  components/         InstallCommand, SkillCard, SkillGrid
+  components/         InstallCommand, SkillCard, SkillGrid, Footer (Starlight override)
+  pages/              robots.txt
   data/skills.ts      Single source of truth for slugs, install commands, translations
   assets/             Screenshots and logo
 astro.config.mjs      Site + sidebar + i18n config
