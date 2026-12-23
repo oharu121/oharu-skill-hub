@@ -1,0 +1,35 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { resolveLocale } from '../data/skills';
+
+/** The author's home page, in the reader's language. */
+const homeHref =
+	resolveLocale(Astro.currentLocale) === 'ja' ? 'https://oharu121.com/ja/' : 'https://oharu121.com/';
+---
+
+<Default><slot /></Default>
+
+{
+	/* The 404 page keeps Starlight's own footer. `data-pagefind-ignore` keeps the link out of the
+	search index, because Starlight renders the footer inside the indexed page body. */
+	Astro.locals.starlightRoute.entry.id !== '404' && (
+		<p class="home-link" data-pagefind-ignore>
+			<a href={homeHref} rel="me">oharu121.com</a>
+		</p>
+	)
+}
+
+<style>
+	.home-link {
+		margin-block: 1.5rem;
+		text-align: center;
+		font-size: var(--sl-text-sm);
+	}
+	.home-link a {
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+	}
+	.home-link a:hover {
+		color: var(--sl-color-white);
+	}
+</style>
