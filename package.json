@@ -1,14 +1,15 @@
 {
   "name": "oharu-skill-hub",
   "type": "module",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:sync": "node scripts/check-sync.ts"
+    "check:sync": "node scripts/check-sync.ts",
+    "brand:build": "node scripts/brand/build-brand.mjs"
   },
   "engines": {
     "node": ">=22.18.0"

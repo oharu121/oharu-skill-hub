@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.0] — 2026-12-26
+
+### Added
+
+- The hub has its own logo: a white folding fan on a blue disc, beside the name "oharu skill hub". It appears in the header of every page, in both languages and both themes, and the fan alone is the browser tab icon in place of Starlight's default star.
+- `pnpm brand:build` redraws the logo and the icon.
+
 ## [v0.2.3] — 2026-12-23
 
 ### Added
@@ -57,6 +64,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Starlight i18n with `defaultLocale: 'root'` — English at `/`, Japanese at `/ja/`.
 - Pagefind static search, Starlight sidebar with curated AWS + Workflows sub-groups, automatic TOC per page.
 
+[v0.3.0]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.3.0
 [v0.2.3]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.2.3
 [v0.2.2]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.2.2
 [v0.2.1]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.2.1
