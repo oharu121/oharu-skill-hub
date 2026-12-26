@@ -6,6 +6,9 @@ dist/
 # dependencies
 node_modules/
 
+# source font for `pnpm brand:build`, fetched on demand
+scripts/brand/.fonts/
+
 # logs
 npm-debug.log*
 yarn-debug.log*

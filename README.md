@@ -23,6 +23,7 @@ pnpm dev          # dev server at http://localhost:4321
 pnpm build        # production build to ./dist/
 pnpm preview      # preview the production build
 pnpm check:sync   # list pages whose source in oharu121/skills changed since last sync
+pnpm brand:build  # redraw the favicon and header logo (needs uv)
 ```
 
 ## Project structure
@@ -37,7 +38,8 @@ src/
   components/         InstallCommand, SkillCard, SkillGrid, Footer (Starlight override)
   pages/              robots.txt
   data/skills.ts      Single source of truth for slugs, install commands, translations
-  assets/             Screenshots and logo
+  assets/             Screenshots and header logo
+scripts/brand/        Generator for the logo and favicon
 astro.config.mjs      Site + sidebar + i18n config
 ```
 

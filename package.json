@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:sync": "node scripts/check-sync.ts"
+    "check:sync": "node scripts/check-sync.ts",
+    "brand:build": "node scripts/brand/build-brand.mjs"
   },
   "engines": {
     "node": ">=22.18.0"
