@@ -119,7 +119,6 @@ const top = Math.round(middle - DISC / 2 - MARGIN);
 const width = Math.ceil(DISC + SPACE + w);
 const height = DISC + 2 * MARGIN;
 
-mkdirSync(join(REPO, 'src/assets/brand'), { recursive: true });
 for (const [theme, ink] of Object.entries(INK)) {
 	writeFileSync(
 		join(REPO, `src/assets/brand/lockup-${theme}.svg`),
