@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.1] — 2026-12-27
+
+### Changed
+
+- The folding fan in the logo and the browser tab icon now has a cherry blossom at its pivot in place of a plain dot. It is the motif the oharu site logos share.
+
 ## [v0.3.0] — 2026-12-26
 
 ### Added
@@ -64,6 +70,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Starlight i18n with `defaultLocale: 'root'` — English at `/`, Japanese at `/ja/`.
 - Pagefind static search, Starlight sidebar with curated AWS + Workflows sub-groups, automatic TOC per page.
 
+[v0.3.1]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.3.1
 [v0.3.0]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.3.0
 [v0.2.3]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.2.3
 [v0.2.2]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.2.2

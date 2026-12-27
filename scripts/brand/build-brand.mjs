@@ -9,10 +9,10 @@
  * Run: pnpm brand:build   (needs `uv` on PATH; the font is fetched on first run)
  *
  * The mark is a folding fan on a round disc: many blades held by one pivot, for
- * a collection of skills with one home. The disc is the shape shared with the
- * other oharu sites. The wordmark is outlined from Fraunces, also shared, so
- * its text is fixed here. Starlight keeps the localised site title in the
- * header link for screen readers.
+ * a collection of skills with one home. The pivot is a cherry blossom, the
+ * motif shared by the oharu logos, and the disc is their shared shape. The
+ * wordmark is outlined from Fraunces, also shared, so its text is fixed here.
+ * Starlight keeps the localised site title in the header link for screen readers.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -44,10 +44,9 @@ const INK = { light: '#17181c', dark: '#ffffff' };
 
 const BLADES = 5;
 const SPREAD = 104; // degrees from the first blade's outer edge to the last one's
-const PIVOT_Y = 285; // the blades turn around this point, below the disc's centre
-const PIVOT_RADIUS = 80;
-const INNER = 215; // the blades start here, measured from the pivot
-const OUTER = 590; // and end here
+const PIVOT_Y = 235; // the blades turn around this point, below the disc's centre
+const INNER = 255; // the blades start here, measured from the pivot
+const OUTER = 560; // and end here
 const GAP = 54; // parallel gap between blades; just under 1px in a 16px icon
 
 const DEG = Math.PI / 180;
@@ -69,9 +68,17 @@ const blades = Array.from({ length: BLADES }, (_, i) => {
 	);
 }).join('');
 
+/** One petal of the blossom on the pivot, pointing straight up from it, notch at the tip. */
+const PETAL = 'M0 -30C-40 -62 -90 -139 -30 -205L0 -167L30 -205C90 -139 40 -62 0 -30Z';
+const PETALS = 5;
+const blossom = Array.from(
+	{ length: PETALS },
+	(_, i) => `<path transform="rotate(${(i * 360) / PETALS})" d="${PETAL}"/>`,
+).join('');
+
 const fan =
 	`<circle r="500" fill="${BLUE}"/>` +
-	`<path fill="#fff" d="${blades}"/><circle cy="${PIVOT_Y}" r="${PIVOT_RADIUS}" fill="#fff"/>`;
+	`<path fill="#fff" d="${blades}"/><g transform="translate(0 ${PIVOT_Y})" fill="#fff">${blossom}</g>`;
 
 /* ---------------- favicon ---------------- */
 
