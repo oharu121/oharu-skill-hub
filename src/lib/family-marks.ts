@@ -1,5 +1,5 @@
 /**
- * The logo of every site in the oharu family, keyed by hostname, drawn by the
+ * The logo of every site in the oharu universe, keyed by hostname, drawn by the
  * row in `components/Footer.astro`.
  *
  * Each entry is a copy of that site's `/favicon.svg`: a disc filling a

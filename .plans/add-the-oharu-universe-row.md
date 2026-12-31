@@ -7,17 +7,17 @@
 
 The hub is one of six sites under oharu121.com: the home page, four blogs (tech, money, life, history) and this one. Together they are called the oharu universe. Until now the only way from the hub to the rest was a small `oharu121.com` link at the bottom of each page, added in v0.2.3. A reader had to go through the home page to find a blog, and nothing said the blogs existed.
 
-The home page now lists all the sites, and the history blog has a footer row that links to each of them. The hub needs the same row, so that a reader can move between any two sites in one step.
+The home page now lists all the sites, and the history blog has a footer row that links to each of them. The hub needs the same row, so that a reader can go from it to any other site in one step. The other three blogs are due to get the row as well.
 
 ## Approach
 
-The row is a copy of the one in the history blog, adapted once for Starlight. Each site keeps its own copy of the list and of the logos, because fetching them during a build would let one site's outage break another site's build.
+The row is a copy of the one in the history blog, adapted for Starlight. Each site keeps its own copy of the list and of the logos, because fetching them during a build would let one site's outage break another site's build.
 
-It replaces the `oharu121.com` link, since the first item in the row, oharu, goes to the same page. The order is the same on every site, and the names are in English in both languages, so the row looks the same wherever a reader meets it. The hub's own entry is marked as the current site and is not a link.
+It replaces the `oharu121.com` link, since the first item in the row, oharu, goes to the same page. The order is the same as on the home page and in the history blog, and the names are in English in both languages. The hub's own entry is marked as the current site and is not a link.
 
 Every site has an English and a Japanese edition, so each link keeps the reader's language and no fallback is needed.
 
-The row differs from the blogs' in two ways. It uses Starlight's colour variables, so it follows the hub's light and dark themes. Its dividing line is above the row, because here the row is the last thing on the page; in the blogs it opens a longer footer.
+The row differs from the history blog's in two ways. It uses Starlight's colour variables, so it follows the hub's light and dark themes. Its dividing line is above the row, because here the row is the last thing on the page; there it opens a longer footer.
 
 ## Changes
 

@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- A row named "oharu universe" at the bottom of every page except the 404 page. It leads to the six oharu sites: the home page, the tech, money, life and history blogs, and this hub, each with its logo. Links open in the reader's language.
+- A row named "oharu universe" at the bottom of every page except the 404 page. It shows the six oharu sites, each with its logo: the home page, the tech, money, life and history blogs, and this hub, which is marked as the current site. Links open in the reader's language.
 
 ### Removed
 
