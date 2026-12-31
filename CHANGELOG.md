@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.4.0] — 2026-12-31
+
+### Added
+
+- A row named "oharu universe" at the bottom of every page except the 404 page. It leads to the six oharu sites: the home page, the tech, money, life and history blogs, and this hub, each with its logo. Links open in the reader's language.
+
+### Removed
+
+- The `oharu121.com` link at the bottom of the page. The first item in the row, oharu, leads to the same home page.
+
 ## [v0.3.1] — 2026-12-27
 
 ### Changed
@@ -70,6 +80,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Starlight i18n with `defaultLocale: 'root'` — English at `/`, Japanese at `/ja/`.
 - Pagefind static search, Starlight sidebar with curated AWS + Workflows sub-groups, automatic TOC per page.
 
+[v0.4.0]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.4.0
 [v0.3.1]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.3.1
 [v0.3.0]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.3.0
 [v0.2.3]: https://github.com/oharu121/oharu-skill-hub/releases/tag/v0.2.3
