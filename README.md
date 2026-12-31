@@ -38,6 +38,7 @@ src/
   components/         InstallCommand, SkillCard, SkillGrid, Footer (Starlight override)
   pages/              robots.txt
   data/skills.ts      Single source of truth for slugs, install commands, translations
+  lib/                Sites and logos for the footer's "oharu universe" row
   assets/             Screenshots and header logo
 scripts/brand/        Generator for the logo and favicon
 astro.config.mjs      Site + sidebar + i18n config
