@@ -1,35 +1,93 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { resolveLocale } from '../data/skills';
+import { FAMILY_MARKS } from '../lib/family-marks';
+import { universeLinks } from '../lib/universe';
 
-/** The author's home page, in the reader's language. */
-const homeHref =
-	resolveLocale(Astro.currentLocale) === 'ja' ? 'https://oharu121.com/ja/' : 'https://oharu121.com/';
+const links = universeLinks(resolveLocale(Astro.currentLocale), Astro.site!.origin);
 ---
 
 <Default><slot /></Default>
 
 {
-	/* The 404 page keeps Starlight's own footer. `data-pagefind-ignore` keeps the link out of the
+	/* The 404 page keeps Starlight's own footer. `data-pagefind-ignore` keeps the row out of the
 	search index, because Starlight renders the footer inside the indexed page body. */
 	Astro.locals.starlightRoute.entry.id !== '404' && (
-		<p class="home-link" data-pagefind-ignore>
-			<a href={homeHref} rel="me">oharu121.com</a>
-		</p>
+		<nav data-universe data-pagefind-ignore aria-labelledby="oharu-universe-heading">
+			<h2 id="oharu-universe-heading">oharu universe</h2>
+			<ul role="list">
+				{links.map(({ label, host, href, current }) => {
+					const { disc, paths } = FAMILY_MARKS[host];
+					const Tag = current ? 'span' : 'a';
+					return (
+						<li>
+							<Tag
+								class="site"
+								href={current ? undefined : href}
+								rel={host === 'oharu121.com' ? 'me' : undefined}
+								aria-current={current ? 'true' : undefined}
+							>
+								<svg viewBox="0 0 1000 1000" aria-hidden="true">
+									<circle cx="500" cy="500" r="500" fill={disc} />
+									{paths.map(({ transform, d }) => (
+										<path transform={transform} d={d} fill="#fff" />
+									))}
+								</svg>
+								<span>{label}</span>
+							</Tag>
+						</li>
+					);
+				})}
+			</ul>
+		</nav>
 	)
 }
 
 <style>
-	.home-link {
-		margin-block: 1.5rem;
-		text-align: center;
+	nav {
+		padding-block-start: 1.5rem;
+		border-block-start: 1px solid var(--sl-color-hairline);
 		font-size: var(--sl-text-sm);
 	}
-	.home-link a {
+
+	h2 {
+		margin-block-end: 0.75rem;
+		color: var(--sl-color-white);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		list-style: none;
+		padding: 0;
+	}
+
+	.site {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 1.5rem;
 		color: var(--sl-color-gray-3);
 		text-decoration: none;
 	}
-	.home-link a:hover {
+
+	a.site:hover {
 		color: var(--sl-color-white);
+		text-decoration: underline;
+	}
+
+	.site[aria-current] {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+
+	/* `em`, so the logo scales with its label. */
+	svg {
+		flex-shrink: 0;
+		width: 1.25em;
+		height: 1.25em;
 	}
 </style>
